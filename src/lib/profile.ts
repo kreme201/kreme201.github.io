@@ -19,6 +19,8 @@ export const profile = {
         "Vue.js",
         "React",
         "Next.js",
+        "Svelte",
+        "Claude Code",
     ],
 };
 
