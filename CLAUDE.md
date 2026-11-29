@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-kreme201(이영일)의 개인 홈페이지. WordPress **Twenty Sixteen** 테마와 비슷한 디자인을 Tailwind CSS로 구현하고, GitHub Pages(`kreme201.github.io`)에 정적 사이트로 배포한다.
+kreme201(이영일)의 개인 홈페이지. WordPress **Twenty Twelve** 테마와 비슷한 디자인을 Tailwind CSS로 구현하고, GitHub Pages(`kreme201.github.io`)에 정적 사이트로 배포한다.
 
 ## 기술 스택
 
@@ -19,6 +19,8 @@ npm run preview    # 빌드 결과 미리보기
 npm run check      # svelte-check 타입 검사
 npm run gh-pages   # 빌드 후 gh-pages 브랜치로 배포
 ```
+
+VS Code 설정은 `.vscode/`에 있다. `launch.json`(F5: 개발 서버 + Chrome 디버그 / 브라우저 열기 / 빌드 미리보기)은 `runtimeVersion`으로 nvm의 Node 버전을 지정하므로, `.nvmrc`를 바꾸면 이 값도 같이 바꾼다. `tasks.json`은 dev/build/check/deploy npm 스크립트.
 
 ## 구조
 

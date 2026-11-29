@@ -1,0 +1,46 @@
+{
+    // 터미널 > 작업 실행 에서 쓰는 npm 스크립트
+    // 작업은 셸의 기본 Node 를 쓰므로 `nvm alias default 26` 상태여야 함
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "dev",
+            "type": "npm",
+            "script": "dev",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "vite",
+                "pattern": { "regexp": "^__never_match__$" },
+                "background": {
+                    "activesBegin": "VITE",
+                    "beginsPattern": "VITE",
+                    "endsPattern": "Local:"
+                }
+            },
+            "detail": "개발 서버 실행 (npm run dev)"
+        },
+        {
+            "label": "build",
+            "type": "npm",
+            "script": "build",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": [],
+            "detail": "정적 사이트 빌드 (npm run build)"
+        },
+        {
+            "label": "check",
+            "type": "npm",
+            "script": "check",
+            "group": "test",
+            "problemMatcher": [],
+            "detail": "svelte-check 타입 검사 (npm run check)"
+        },
+        {
+            "label": "deploy",
+            "type": "npm",
+            "script": "gh-pages",
+            "problemMatcher": [],
+            "detail": "빌드 후 gh-pages 브랜치로 배포 (npm run gh-pages)"
+        }
+    ]
+}
