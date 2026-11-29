@@ -20,7 +20,7 @@ npm run check      # svelte-check 타입 검사
 npm run gh-pages   # 빌드 후 gh-pages 브랜치로 배포
 ```
 
-VS Code 설정은 `.vscode/`에 있다. `launch.json`(F5: 개발 서버 + Chrome 디버그 / 브라우저 열기 / 빌드 미리보기)은 `runtimeVersion`으로 nvm의 Node 버전을 지정하므로, `.nvmrc`를 바꾸면 이 값도 같이 바꾼다. `tasks.json`은 dev/build/check/deploy npm 스크립트.
+VS Code 설정은 로컬 `.vscode/`에만 있다(`.gitignore`에 포함, 저장소에 올리지 않음). `launch.json`(F5: 개발 서버 + Chrome 디버그 / 브라우저 열기 / 빌드 미리보기)은 `runtimeVersion`으로 nvm의 Node 버전을 지정하므로, `.nvmrc`를 바꾸면 이 값도 같이 바꾼다. `tasks.json`은 dev/build/check/deploy npm 스크립트.
 
 ## 구조
 
