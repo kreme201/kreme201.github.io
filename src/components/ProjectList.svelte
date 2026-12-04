@@ -1,7 +1,9 @@
 <script lang="ts">
+    import { t, ui, type Lang } from "$lib/i18n";
     import type { Project } from "$lib/profile";
 
     export let projects: Project[] = [];
+    export let lang: Lang = "ko";
 </script>
 
 <!-- 프로젝트 카드 목록: 카드 전체가 상세 페이지로 가는 새 창 링크 -->
@@ -23,17 +25,17 @@
                 {/if}
                 <span class="text-[12px] leading-[1.846] text-tt-muted">{project.date}</span>
                 <span class="mt-1 font-bold leading-snug text-tt-link group-hover:text-tt-link-hover">
-                    {project.title}<span class="sr-only"> (새 창)</span>
+                    {t(project.title, lang)}<span class="sr-only"> ({t(ui.newWindow, lang)})</span>
                     <svg aria-hidden="true" class="ml-0.5 inline h-3 w-3 align-baseline" fill="none" stroke="currentColor"
                          stroke-width="2" viewBox="0 0 24 24">
                         <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
                     </svg>
                 </span>
                 {#if project.description}
-                    <span class="mt-2 text-[13px] leading-[1.846]">{project.description}</span>
+                    <span class="mt-2 text-[13px] leading-[1.846]">{t(project.description, lang)}</span>
                 {/if}
                 <span class="mt-auto pt-3 text-[12px] leading-[1.846] text-tt-muted">
-                    {[project.client, project.stack, project.role].filter(Boolean).join(" · ")}
+                    {[t(project.stack, lang), t(project.role, lang)].filter(Boolean).join(" · ")}
                 </span>
             </a>
         </li>

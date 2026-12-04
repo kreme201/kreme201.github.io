@@ -1,11 +1,21 @@
 <script>
     import "../app.css";
+    import { page } from "$app/stores";
     import Link from "../components/Link.svelte";
+    import { homePath, t, ui } from "$lib/i18n";
     import { profile } from "$lib/profile";
 
-    const menu = [
-        { href: "/", label: "Home" },
-        { href: "/#projects", label: "Projects" },
+    // 현재 언어: 각 페이지의 load 가 돌려주는 lang (주소가 /en.html 처럼 들어와도 정확함)
+    /** @type {import("$lib/i18n").Lang} */
+    $: lang = $page.data.lang === "en" ? "en" : "ko";
+    $: home = homePath(lang);
+    // 언어 전환 링크가 가리킬 다른 언어와 그 홈 경로
+    $: other = lang === "en" ? "ko" : "en";
+    $: otherHome = lang === "en" ? homePath("ko") : homePath("en");
+
+    $: menu = [
+        { href: home, label: "Home" },
+        { href: `${home === "/" ? "" : home}/#projects`, label: "Projects" },
     ];
 
     // 메뉴 오른쪽 끝에 붙는 외부 링크
@@ -34,13 +44,13 @@
     <header bind:clientHeight={headerHeight}
             class="sticky top-0 z-10 -mx-6 bg-white px-6 py-6 min-[600px]:top-[10px] min-[600px]:-mx-10 min-[600px]:px-10">
         <div class="flex flex-wrap items-end justify-between gap-2">
-            <a class="group inline-flex items-center gap-3" href="/">
+            <a class="group inline-flex items-center gap-3" href={home}>
                 <img alt="" class="h-10 w-10 rounded" height="40" src="/assets/images/avatar-132x132.jpg" width="40" />
                 <span>
                     <span class="block text-[24px] font-bold leading-[1.2857] text-tt-title group-hover:text-tt-link">
                         {profile.handle}
                     </span>
-                    <span class="block text-[13px] leading-[1.846] text-tt-muted">{profile.tagline}</span>
+                    <span class="block text-[13px] leading-[1.846] text-tt-muted">{t(ui.tagline, lang)}</span>
                 </span>
             </a>
             <p class="text-[13px] leading-[1.846] text-tt-muted">
@@ -48,17 +58,23 @@
             </p>
         </div>
 
-        <nav aria-label="주요 메뉴"
-             class="mt-6 flex justify-between gap-x-5 whitespace-nowrap border-y border-tt-line text-[12px] uppercase leading-[3.692]">
-            <ul class="flex gap-x-5 min-[600px]:gap-x-10">
+        <nav aria-label={t(ui.mainMenu, lang)}
+             class="mt-6 flex justify-between gap-x-4 whitespace-nowrap border-y border-tt-line text-[12px] uppercase leading-[3.692]">
+            <ul class="flex gap-x-4 min-[600px]:gap-x-10">
                 {#each menu as item}
                     <li><Link class="text-tt-nav hover:text-tt-link" href={item.href}>{item.label}</Link></li>
                 {/each}
             </ul>
-            <ul aria-label="링크" class="ml-auto flex gap-x-5">
+            <ul aria-label={t(ui.links, lang)} class="ml-auto flex gap-x-4 min-[600px]:gap-x-5">
                 {#each links as item}
                     <li><Link class="text-tt-nav hover:text-tt-link" href={item.href}>{item.label}</Link></li>
                 {/each}
+                <!-- 언어 전환: 같은 페이지의 다른 언어 버전으로 -->
+                <li>
+                    <a class="text-tt-link hover:text-tt-link-hover" aria-label={t(ui.switchName, lang)} href={otherHome} hreflang={other} lang={other}>
+                        {t(ui.switchLabel, lang)}
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>

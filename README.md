@@ -3,7 +3,7 @@
 웹 백엔드 개발자 이영일(kreme201)의 개인 홈페이지입니다.
 개인 프로젝트와 스튜디오 제이티에서 참여한 프로젝트를 소개합니다.
 
-**https://kreme201.github.io/**
+**https://kreme201.github.io/** (한국어) · **https://kreme201.github.io/en** (English)
 
 WordPress Twenty Twelve 테마와 비슷한 디자인을 Tailwind CSS로 구현했고, [Claude Code](https://claude.com/claude-code)와 함께 만들었습니다.
 
@@ -40,30 +40,35 @@ npm run dev
 src/
 ├── app.html              HTML 뼈대, 웹폰트
 ├── app.css               Tailwind + 본문 타이포그래피
-├── lib/profile.ts        프로필, 기술 스택, 프로젝트 데이터
+├── hooks.server.ts       <html lang> 을 페이지 언어로 설정
+├── lib/
+│   ├── i18n.ts           다국어 유틸과 화면 고정 문구
+│   └── profile.ts        프로필, 기술 스택, 프로젝트 데이터
 ├── components/
+│   ├── HomePage.svelte   메인페이지 본문 (About, Projects)
 │   ├── Entry.svelte      섹션(글) 블록
 │   ├── ProjectList.svelte 프로젝트 카드 그리드
 │   └── Link.svelte       외부 링크는 새 창으로 여는 링크
 └── routes/
-    ├── +layout.svelte    헤더(스티키)·메뉴·푸터
-    └── +page.svelte      메인페이지 (About, Projects)
+    ├── +layout.svelte    헤더(스티키)·메뉴·언어 전환·푸터
+    ├── +page.svelte      한국어 메인페이지 (/)
+    └── en/+page.svelte   영문 메인페이지 (/en)
 static/assets/images/     아바타, 파비콘, 프로젝트 썸네일
 ```
 
 ## 프로젝트 추가하기
 
-프로젝트 목록은 [`src/lib/profile.ts`](src/lib/profile.ts)의 배열에서 관리합니다.
+프로젝트 목록은 [`src/lib/profile.ts`](src/lib/profile.ts)의 배열에서 관리합니다. 한국어와 영문이 다른 값은 `{ ko, en }`으로, 같은 값은 문자열 하나로 적습니다.
 
 - **개인 프로젝트** — `personalProjects`에 항목을 추가합니다. `url`은 GitHub 저장소 주소입니다.
 - **스튜디오 제이티 프로젝트** — `studioProjects`에 최신순으로 추가합니다. `url`은 studio-jt.co.kr의 프로젝트 상세 페이지, `thumbnail`은 `static/assets/images/projects/`에 넣은 640px 정사각 이미지 경로입니다.
 
 ```ts
 {
-    title: "프로젝트 이름",
+    title: { ko: "프로젝트 이름", en: "Project Name" },
     date: "2026.01",
     stack: "WordPress",
-    role: "백엔드",
+    role: { ko: "백엔드", en: "Backend" },
     url: "https://www.studio-jt.co.kr/projects/...",
     thumbnail: "/assets/images/projects/example.jpg",
 }
