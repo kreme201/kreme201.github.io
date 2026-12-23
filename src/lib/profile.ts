@@ -43,6 +43,16 @@ export interface Project {
 // 개인 프로젝트 (GitHub)
 export const personalProjects: Project[] = [
     {
+        title: "kreme-md-editor",
+        date: "2026.12",
+        stack: "TypeScript, Tiptap, Web Components, React, Vue, Svelte",
+        description: {
+            ko: "Tiptap 기반의 노션 스타일 Markdown 에디터. 슬래시 커맨드와 플로팅 툴바를 갖추고 있으며, Web Component·React·Vue·Svelte 어댑터를 단일 패키지로 제공합니다.",
+            en: "A Notion-style Markdown editor built on Tiptap. Features slash commands and a floating bubble menu, shipping Web Component, React, Vue, and Svelte adapters in a single package.",
+        },
+        url: "https://github.com/kreme201/kreme-md-editor",
+    },
+    {
         title: "File Based Router",
         date: "2024.02",
         stack: "PHP 8.3, Composer, PSR-7, PSR-11",
