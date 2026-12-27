@@ -27,5 +27,8 @@
   "engines": {
     "node": ">=26"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "kreme-md-editor": "^0.2.0"
+  }
 }

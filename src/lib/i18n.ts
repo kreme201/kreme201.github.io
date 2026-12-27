@@ -26,6 +26,30 @@ export function homePath(lang: Lang): string {
     return lang === "en" ? "/en" : "/";
 }
 
+/** 한국어 기준 내부 경로("/" 또는 "/projects/...")를 언어별 경로로 변환 */
+export function localizePath(path: string, lang: Lang): string {
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+    if (lang === "en") {
+        return normalized === "/" ? "/en" : `/en${normalized}`;
+    }
+    return normalized;
+}
+
+/** 현재 페이지 경로를 유지한 채 다른 언어 버전 경로로 변환 */
+export function switchLangPath(pathname: string | null | undefined, targetLang: Lang): string {
+    let base = (pathname || "/").replace(/\.html$/, "");
+    if (base === "/index") base = "/";
+    if (base === "/en" || base === "/en/") {
+        base = "/";
+    } else if (base.startsWith("/en/")) {
+        base = base.slice(3);
+    }
+    if (base.length > 1 && base.endsWith("/")) {
+        base = base.slice(0, -1);
+    }
+    return localizePath(base || "/", targetLang);
+}
+
 // 화면 고정 문구
 export const ui = {
     tagline: { ko: "웹 백엔드 개발자", en: "Web Backend Developer" },
@@ -44,4 +68,14 @@ export const ui = {
         ko: "부산의 웹 백엔드 개발자 이영일입니다. 개인 프로젝트와 스튜디오 제이티에서 참여한 프로젝트를 소개합니다.",
         en: "Youngil Lee is a web backend developer based in Busan, Korea. Personal projects and projects built at Studio JT.",
     },
+    backToProjects: { ko: "프로젝트 목록", en: "Projects" },
+    editorNotice: {
+        ko: "이 본문은 kreme-md-editor로 직접 렌더링되었습니다. 클릭해 편집하거나 '/'를 입력해 보세요.",
+        en: "This article is rendered live with kreme-md-editor. Click anywhere to edit or type '/' to try slash commands.",
+    },
+    viewMarkdown: { ko: "Markdown 보기", en: "View Markdown" },
+    viewEditor: { ko: "에디터 보기", en: "View Editor" },
+    resetContent: { ko: "초기화", en: "Reset" },
+    githubRepo: { ko: "GitHub", en: "GitHub" },
+    npmPackage: { ko: "npm", en: "npm" },
 } satisfies Record<string, Localized>;

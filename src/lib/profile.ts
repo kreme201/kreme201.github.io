@@ -36,7 +36,7 @@ export interface Project {
     description?: Localized;
     /** 카드 썸네일 (static 기준 경로) */
     thumbnail?: string;
-    /** 상세 페이지 (studio-jt.co.kr 프로젝트 소개 또는 GitHub 저장소) */
+    /** 상세 페이지 (내부 경로, studio-jt.co.kr 프로젝트 소개 또는 GitHub 저장소) */
     url: string;
 }
 
@@ -47,10 +47,10 @@ export const personalProjects: Project[] = [
         date: "2026.12",
         stack: "TypeScript, Tiptap, Web Components, React, Vue, Svelte",
         description: {
-            ko: "Tiptap 기반의 노션 스타일 Markdown 에디터. 슬래시 커맨드와 플로팅 툴바를 갖추고 있으며, Web Component·React·Vue·Svelte 어댑터를 단일 패키지로 제공합니다.",
-            en: "A Notion-style Markdown editor built on Tiptap. Features slash commands and a floating bubble menu, shipping Web Component, React, Vue, and Svelte adapters in a single package.",
+            ko: "Tiptap 기반의 노션 스타일 Markdown 에디터. 슬래시 커맨드, 플로팅 툴바, 이미지 업로드를 지원하며 Web Component·React·Vue·Svelte 어댑터를 단일 패키지로 제공합니다.",
+            en: "A Notion-style Markdown editor built on Tiptap. Features slash commands, a floating bubble menu, and image uploads, shipping Web Component, React, Vue, and Svelte adapters in a single package.",
         },
-        url: "https://github.com/kreme201/kreme-md-editor",
+        url: "/projects/kreme-md-editor",
     },
     {
         title: "File Based Router",
