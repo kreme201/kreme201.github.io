@@ -60,7 +60,7 @@ export const personalProjects: Project[] = [
             ko: "pages 폴더의 파일 구조를 그대로 URL로 매핑하는 PHP 라우팅 라이브러리. [id], [...path] 형태의 동적 경로와 PSR-11 컨테이너 기반 의존성 주입을 지원합니다.",
             en: "A PHP routing library that maps the file structure of a pages directory straight to URLs. Supports dynamic segments like [id] and [...path], and dependency injection through a PSR-11 container.",
         },
-        url: "https://github.com/kreme201/file-base-router",
+        url: "/projects/file-base-router",
     },
 ];
 

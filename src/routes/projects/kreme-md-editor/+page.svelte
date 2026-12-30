@@ -1,5 +1,6 @@
 <script>
-    import KremeMdEditorPage from "../../../components/KremeMdEditorPage.svelte";
+    import ProjectDocPage from "../../../components/ProjectDocPage.svelte";
+    import { kremeMdEditorContent, kremeMdEditorMeta } from "$lib/kreme-md-editor-content";
 </script>
 
-<KremeMdEditorPage lang="ko" />
+<ProjectDocPage content={kremeMdEditorContent} lang="ko" meta={kremeMdEditorMeta} />

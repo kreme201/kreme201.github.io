@@ -6,28 +6,33 @@
 
     import Link from "./Link.svelte";
     import { homePath, langs, localizePath, t, ui, type Lang } from "$lib/i18n";
-    import { kremeMdEditorContent, kremeMdEditorMeta as meta } from "$lib/kreme-md-editor-content";
+    import type { ProjectDocMeta } from "$lib/project-doc";
 
     export let lang: Lang;
+    export let meta: ProjectDocMeta;
+    export let content: Record<Lang, string>;
 
     let mounted = false;
     let showSource = false;
-    let loadedLang: Lang = lang;
-    let markdown = kremeMdEditorContent[lang];
+    let resetVersion = 0;
+    let loadedKey = `${meta.path}:${lang}`;
+    let markdown = content[lang];
 
-    // 언어 전환(ko <-> en) 시 해당 언어 본문으로 동기화
-    $: if (lang !== loadedLang) {
-        loadedLang = lang;
-        markdown = kremeMdEditorContent[lang];
+    // 페이지 또는 언어 전환(ko <-> en) 시 해당 본문으로 동기화
+    $: currentKey = `${meta.path}:${lang}`;
+    $: if (currentKey !== loadedKey) {
+        loadedKey = currentKey;
+        markdown = content[lang];
         showSource = false;
     }
 
     $: projectsHref = `${homePath(lang) === "/" ? "" : homePath(lang)}/#projects`;
-    $: isDirty = markdown.trim() !== kremeMdEditorContent[lang].trim();
+    $: isDirty = markdown.trim() !== content[lang].trim();
     $: ssrHtml = markdownToHtml(markdown);
 
     function reset() {
-        markdown = kremeMdEditorContent[lang];
+        markdown = content[lang];
+        resetVersion += 1;
     }
 
     onMount(() => {
@@ -59,14 +64,15 @@
 
         <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h1 class="text-[22px] font-bold leading-[1.3] text-tt-title">{meta.name}</h1>
-            <div class="flex items-center gap-4 text-[13px] leading-[1.846]">
-                <Link class="text-tt-link underline hover:text-tt-link-hover" href={meta.github}>
-                    {t(ui.githubRepo, lang)}
-                </Link>
-                <Link class="text-tt-link underline hover:text-tt-link-hover" href={meta.npm}>
-                    {t(ui.npmPackage, lang)}
-                </Link>
-            </div>
+            {#if meta.links.length > 0}
+                <div class="flex items-center gap-4 text-[13px] leading-[1.846]">
+                    {#each meta.links as item}
+                        <Link class="text-tt-link underline hover:text-tt-link-hover" href={item.href}>
+                            {t(item.label, lang)}
+                        </Link>
+                    {/each}
+                </div>
+            {/if}
         </div>
 
         <p class="mt-2 text-[13px] leading-[1.846] text-tt-muted">
@@ -101,7 +107,7 @@
     {#if showSource}
         <pre class="overflow-x-auto whitespace-pre-wrap rounded-sm border border-tt-line bg-[#f7f6f3] p-5 font-mono text-[13px] leading-[1.65] text-tt-text">{markdown}</pre>
     {:else if mounted}
-        {#key lang}
+        {#key `${currentKey}:${resetVersion}`}
             <div
                 class="kreme-doc-surface"
                 use:kremeEditor={{

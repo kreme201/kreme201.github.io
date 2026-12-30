@@ -1,12 +1,16 @@
 import type { Lang } from "$lib/i18n";
+import { ui } from "$lib/i18n";
+import type { ProjectDocMeta } from "$lib/project-doc";
 
-export const kremeMdEditorMeta = {
+export const kremeMdEditorMeta: ProjectDocMeta = {
     name: "kreme-md-editor",
     date: "2026.12",
     stack: "TypeScript, Tiptap, Web Components, React, Vue, Svelte",
-    github: "https://github.com/kreme201/kreme-md-editor",
-    npm: "https://www.npmjs.com/package/kreme-md-editor",
     path: "/projects/kreme-md-editor",
+    links: [
+        { label: ui.githubRepo, href: "https://github.com/kreme201/kreme-md-editor" },
+        { label: ui.npmPackage, href: "https://www.npmjs.com/package/kreme-md-editor" },
+    ],
     title: {
         ko: "kreme-md-editor · kreme201",
         en: "kreme-md-editor · kreme201",
