@@ -43,6 +43,16 @@ export interface Project {
 // 개인 프로젝트 (GitHub)
 export const personalProjects: Project[] = [
     {
+        title: { ko: "매일 체크 달력 (Calendar App)", en: "Daily Check Calendar" },
+        date: "2026.12",
+        stack: "Svelte 5, Vite 6, HTML5 Canvas, PDF Export",
+        description: {
+            ko: "아이 이름과 할 일, 요일별 일정을 입력하면 A4 가로 인쇄용(300 DPI) 체크 달력을 실시간으로 만들어 주는 웹 앱. 다중 탭, 색상 커스터마이징, 대한민국 공휴일 자동 표시와 인쇄·PDF·PNG 저장을 지원합니다.",
+            en: "A web app that generates printable A4 landscape (300 DPI) daily check calendars in real time from tasks and weekday schedules. Supports multi-tab management, custom color themes, Korean public holidays, and print/PDF/PNG export.",
+        },
+        url: "/projects/calendar",
+    },
+    {
         title: "kreme-md-editor",
         date: "2026.12",
         stack: "TypeScript, Tiptap, Web Components, React, Vue, Svelte",

@@ -63,7 +63,7 @@
         </p>
 
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h1 class="text-[22px] font-bold leading-[1.3] text-tt-title">{meta.name}</h1>
+            <h1 class="text-[22px] font-bold leading-[1.3] text-tt-title">{t(meta.name, lang)}</h1>
             {#if meta.links.length > 0}
                 <div class="flex items-center gap-4 text-[13px] leading-[1.846]">
                     {#each meta.links as item}

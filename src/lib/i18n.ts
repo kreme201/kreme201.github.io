@@ -78,4 +78,5 @@ export const ui = {
     resetContent: { ko: "초기화", en: "Reset" },
     githubRepo: { ko: "GitHub", en: "GitHub" },
     npmPackage: { ko: "npm", en: "npm" },
+    liveDemo: { ko: "바로 사용하기", en: "Live Demo" },
 } satisfies Record<string, Localized>;

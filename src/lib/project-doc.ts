@@ -6,7 +6,7 @@ export interface ProjectDocLink {
 }
 
 export interface ProjectDocMeta {
-    name: string;
+    name: Localized;
     date: string;
     stack: string;
     path: string;
