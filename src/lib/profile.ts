@@ -25,6 +25,7 @@ export const profile = {
         "Next.js",
         "Svelte",
         "Claude Code",
+        "Google Antigravity",
     ],
 };
 
